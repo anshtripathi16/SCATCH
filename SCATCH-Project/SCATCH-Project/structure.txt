@@ -1,0 +1,76 @@
+SCATCH-Project/
+├── backend/
+│   ├── config/
+│   │   └── db.js                  <-- MongoDB connection helper
+│   ├── models/
+│   │   └── User.js                <-- Mongoose User schema (name, email, hashed password, role)
+│   ├── .env.example               <-- Template for MONGO_URI, JWT_SECRET, PORT
+│   ├── package.json               <-- Express / Mongoose / bcryptjs / JWT dependencies
+│   ├── server.js                  <-- REST API with /api/auth/register, /login, /me & admin /api/users
+│   └── setAdmin.js                <-- Interactive CLI script to create/promote admins or reset passwords
+├── public/
+│   ├── favicon.svg
+│   └── icons.svg
+├── src/
+│   ├── components/
+│   │   ├── AdminRoute.jsx         <-- Admin-only route guard (role === "admin")
+│   │   ├── Auth3DScene.jsx        <-- 3D animated background, tilt hook & brand visual
+│   │   ├── CategoryChips.jsx      <-- Interactive category selector chips
+│   │   ├── ErrorMessage.jsx       <-- Error alert banner
+│   │   ├── Footer.jsx             <-- SCATCH footer & guarantees bar
+│   │   ├── HeroBanner.jsx         <-- Promotional hero carousel
+│   │   ├── Loading.jsx            <-- Loading indicator
+│   │   ├── Navbar.jsx             <-- Legacy navbar component
+│   │   ├── PaymentGatewayModal.jsx<-- SCATCH Secure Pay (UPI / QR / Card / NetBanking / COD)
+│   │   ├── ProductCard.jsx        <-- Hover zoom, wishlist heart & size selector
+│   │   ├── ProductGrid.jsx        <-- Responsive product grid
+│   │   ├── ProductQuickView.jsx   <-- Quick view modal & pincode checker
+│   │   ├── ProtectedRoute.jsx     <-- Auth route guard
+│   │   ├── Sidebar.jsx            <-- Collapsible desktop sidebar + mobile slide-in drawer
+│   │   └── TopHeader.jsx          <-- Sticky header with mobile drawer toggle & search
+│   ├── context/
+│   │   ├── AuthContext.jsx        <-- JWT-verified auth state & strict role check
+│   │   └── ShopContext.jsx        <-- Cart, wishlist, SCATCH500 coupons & toast state
+│   ├── data/
+│   │   └── products.js            <-- Product catalog, categories, brands, hero slides & coupons
+│   ├── hooks/
+│   │   └── useAuth.js             <-- Custom hook for AuthContext
+│   ├── Pages/
+│   │   ├── admin/
+│   │   │   ├── AddProduct.jsx     <-- Create product form
+│   │   │   ├── Dashboard.jsx      <-- Admin metrics & recent orders
+│   │   │   ├── EditProduct.jsx    <-- Edit product form
+│   │   │   ├── Orders.jsx         <-- Order status manager
+│   │   │   ├── Products.jsx       <-- Product inventory table
+│   │   │   └── Users.jsx          <-- Registered users table (synced with /api/users)
+│   │   ├── About.jsx              <-- About SCATCH Studio
+│   │   ├── Cart.jsx               <-- Shopping bag & SCATCH500 coupon panel
+│   │   ├── Checkout.jsx           <-- Shipping address + Payment Gateway launch
+│   │   ├── Contact.jsx            <-- Customer support & contact form
+│   │   ├── Home.jsx               <-- Storefront home page
+│   │   ├── Landing.jsx            <-- Public 3D landing/welcome page
+│   │   ├── Login.jsx              <-- 3D Sign In page with password validation
+│   │   ├── OrderDetails.jsx       <-- Single order breakdown & payment info
+│   │   ├── Orders.jsx             <-- Customer order history
+│   │   ├── ProductDetails.jsx     <-- Product showcase & pincode checker
+│   │   ├── Products.jsx           <-- Catalog with multi-filters & sort
+│   │   ├── Profile.jsx            <-- Customer profile & quick navigation
+│   │   └── Register.jsx           <-- 3D Sign Up page with live password rules
+│   ├── services/
+│   │   ├── api.js                 <-- Backend fetch client with Bearer token
+│   │   ├── authService.js         <-- /auth/login, /auth/register, /auth/me & /users
+│   │   ├── cartService.js         <-- Coupon validation helper
+│   │   ├── orderService.js        <-- Order CRUD & status updates
+│   │   └── productService.js      <-- Product CRUD with localStorage persistence
+│   ├── utils/
+│   │   └── passwordValidation.js  <-- Shared email & strong password rules
+│   ├── App.jsx                    <-- Router, StoreLayout & mobile drawer state
+│   ├── index.css                  <-- Full SCATCH design system + 3D + 100% mobile CSS
+│   └── main.jsx                   <-- React entry point
+├── .gitignore
+├── .oxlintrc.json
+├── index.html                     <-- Title: SCATCH
+├── package.json                   <-- Frontend dependencies & scripts
+├── README.md                      <-- Setup & usage guide
+├── structure.txt                  <-- Project structure overview
+└── vite.config.js                 <-- Vite configuration
